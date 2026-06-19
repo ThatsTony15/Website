@@ -1,0 +1,161 @@
+<div class="profile-page-bg">
+  <div class="container py-5 animate-fade-in">
+
+    @if (isLoading) {
+    <div class="text-center text-info mt-5 pt-5">
+      <div class="spinner-border" role="status"></div>
+      <p class="mt-3 fw-bold">Decodifica profilo in corso...</p>
+    </div>
+
+    } @else if (!profile) {
+    <div class="text-center text-secondary mt-5 pt-5">
+      <i class="bi bi-person-x" style="font-size: 5rem; text-shadow: 0 0 15px rgba(0,0,0,0.5);"></i>
+      <h3 class="mt-3 fw-bold text-white">Giocatore Disconnesso</h3>
+      <p>Questo profilo non esiste nel database o è stato frammentato.</p>
+    </div>
+
+    } @else {
+
+    <div class="bg-dark border border-secondary rounded-4 shadow-lg mb-5 text-center overflow-hidden position-relative">
+      <div class="premium-banner w-100"></div>
+
+      <div class="position-relative pb-5" style="margin-top: -65px;">
+
+        <div class="bg-primary rounded-circle d-flex justify-content-center align-items-center text-white fw-bold mx-auto mb-3 avatar-glow">
+          {{ profile.username.charAt(0).toUpperCase() }}
+        </div>
+
+        <h1 class="text-white fw-bold display-5 mb-1" style="letter-spacing: 1px;">{{ profile.username }}</h1>
+        <p class="text-info fw-bold mb-3 small text-uppercase" style="letter-spacing: 2px;">
+          <i class="bi bi-patch-check-fill me-1"></i> Gamer Verificato
+        </p>
+
+        @if (!isOwnProfile && currentUserId) {
+        <div class="mb-4">
+          <button class="btn rounded-pill px-4 fw-bold shadow-sm transition"
+                  [ngClass]="isFollowing ? 'btn-outline-danger' : 'btn-info text-dark'"
+                  (click)="toggleFollow()"
+                  [disabled]="isTogglingFollow">
+
+            @if (isTogglingFollow) {
+            <span class="spinner-border spinner-border-sm me-2"></span> Attendere...
+            } @else if (isFollowing) {
+            <i class="bi bi-person-dash-fill me-2"></i>Smetti di seguire
+            } @else {
+            <i class="bi bi-person-plus-fill me-2"></i>Segui {{ profile.username }}
+            }
+
+          </button>
+        </div>
+        }
+
+        <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap px-3">
+          <div class="stat-badge text-center">
+            <h2 class="text-white fw-bold mb-0">{{ completedGamesCount }}</h2>
+            <small class="text-info text-uppercase fw-bold" style="font-size: 0.70rem;">Completati</small>
+          </div>
+          <div class="stat-badge text-center">
+            <h2 class="text-white fw-bold mb-0">{{ profile.followersCount || 0 }}</h2>
+            <small class="text-secondary text-uppercase fw-bold" style="font-size: 0.70rem;">Follower</small>
+          </div>
+          <div class="stat-badge text-center">
+            <h2 class="text-white fw-bold mb-0">{{ profile.followingCount || 0 }}</h2>
+            <small class="text-secondary text-uppercase fw-bold" style="font-size: 0.70rem;">Seguiti</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @if (favoriteGames.length > 0) {
+    <h4 class="text-white fw-bold mb-3 mt-5"><i class="bi bi-heart-fill text-danger me-2 drop-shadow"></i>Giochi Preferiti</h4>
+    <div class="d-flex gap-4 overflow-x-auto pb-4 custom-scrollbar w-100 px-2 pt-2">
+      @for (game of favoriteGames; track game.id) {
+      <div class="flex-shrink-0 game-card-hover" style="width: 150px; cursor: pointer;" [routerLink]="['/game', game.gameId]">
+        <img [src]="'https://images.igdb.com/igdb/image/upload/t_cover_big/' + game.coverImageId + '.jpg'"
+             [alt]="game.gameName" class="w-100 rounded-3 shadow-lg border border-danger border-opacity-50">
+        <p class="text-white mt-2 small text-truncate text-center w-100 fw-bold">{{ game.gameName }}</p>
+      </div>
+      }
+    </div>
+    }
+
+    @if (playingGames.length > 0) {
+    <h4 class="text-white fw-bold mb-3 mt-4"><i class="bi bi-controller text-info me-2"></i>Sta Giocando</h4>
+    <div class="d-flex gap-4 overflow-x-auto pb-4 custom-scrollbar w-100 px-2 pt-2">
+      @for (game of playingGames; track game.id) {
+      <div class="flex-shrink-0 game-card-hover" style="width: 150px; cursor: pointer;" [routerLink]="['/game', game.gameId]">
+        <img [src]="'https://images.igdb.com/igdb/image/upload/t_cover_big/' + game.coverImageId + '.jpg'"
+             [alt]="game.gameName" class="w-100 rounded-3 shadow-lg border border-info border-opacity-50">
+        <p class="text-white mt-2 small text-truncate text-center w-100 fw-bold">{{ game.gameName }}</p>
+      </div>
+      }
+    </div>
+    }
+
+    @if (completedGames.length > 0) {
+    <h4 class="text-white fw-bold mb-3 mt-4"><i class="bi bi-trophy-fill text-warning me-2"></i>Completati</h4>
+    <div class="d-flex gap-4 overflow-x-auto pb-4 custom-scrollbar w-100 px-2 pt-2">
+      @for (game of completedGames; track game.id) {
+      <div class="flex-shrink-0 game-card-hover" style="width: 150px; cursor: pointer;" [routerLink]="['/game', game.gameId]">
+        <img [src]="'https://images.igdb.com/igdb/image/upload/t_cover_big/' + game.coverImageId + '.jpg'"
+             [alt]="game.gameName" class="w-100 rounded-3 shadow-lg border border-warning border-opacity-50">
+        <p class="text-white mt-2 small text-truncate text-center w-100 fw-bold">{{ game.gameName }}</p>
+      </div>
+      }
+    </div>
+    }
+
+    @if (backlogGames.length > 0) {
+    <h4 class="text-white fw-bold mb-3 mt-4"><i class="bi bi-bookmark-fill text-secondary me-2"></i>Da Giocare</h4>
+    <div class="d-flex gap-4 overflow-x-auto pb-4 custom-scrollbar w-100 px-2 pt-2">
+      @for (game of backlogGames; track game.id) {
+      <div class="flex-shrink-0 game-card-hover" style="width: 150px; cursor: pointer;" [routerLink]="['/game', game.gameId]">
+        <img [src]="'https://images.igdb.com/igdb/image/upload/t_cover_big/' + game.coverImageId + '.jpg'"
+             [alt]="game.gameName" class="w-100 rounded-3 shadow border border-secondary border-opacity-25" style="filter: brightness(0.8);">
+        <p class="text-secondary mt-2 small text-truncate text-center w-100">{{ game.gameName }}</p>
+      </div>
+      }
+    </div>
+    }
+
+    <h3 class="text-white fw-bold mb-4 mt-5 border-start border-info border-4 ps-3 shadow-sm">
+      La Bacheca di {{ profile.username }}
+    </h3>
+
+    @if (reviews.length === 0) {
+    <div class="bg-dark border border-secondary rounded-4 p-5 text-center shadow-lg" style="background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02) 10px, transparent 10px, transparent 20px);">
+      <i class="bi bi-journal-x text-secondary" style="font-size: 4rem;"></i>
+      <p class="text-secondary mb-0 mt-3 fs-5">Il database dei ricordi è vuoto.</p>
+    </div>
+    } @else {
+    <div class="row g-4">
+      @for (review of reviews; track review.id) {
+      <div class="col-md-6">
+        <div class="review-card-premium rounded-4 p-4 h-100 position-relative overflow-hidden" style="cursor: pointer;" [routerLink]="['/game', review.gameId]">
+
+          <div class="position-absolute top-0 end-0 mt-3 me-3" style="z-index: 1;">
+              <span class="badge fs-5 rounded-circle shadow-lg border border-dark"
+                    [ngClass]="review.rating >= 8 ? 'bg-success' : (review.rating >= 6 ? 'bg-warning text-dark' : 'bg-danger')"
+                    style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                {{ review.rating }}
+              </span>
+          </div>
+
+          <h5 class="text-info fw-bold mb-1 w-75 text-truncate position-relative" style="z-index: 1;" [title]="review.gameName">
+            {{ review.gameName || 'Recensione' }}
+          </h5>
+          <small class="text-secondary d-block mb-3 position-relative" style="z-index: 1;">
+            <i class="bi bi-calendar3 me-1"></i>{{ review.createdAt | date:'dd MMM yyyy' }}
+          </small>
+
+          @if (review.reviewText) {
+          <p class="text-light fst-italic mb-0 position-relative mt-2" style="line-height: 1.6; z-index: 1;">"{{ review.reviewText }}"</p>
+          }
+        </div>
+      </div>
+      }
+    </div>
+    }
+    }
+  </div>
+</div>

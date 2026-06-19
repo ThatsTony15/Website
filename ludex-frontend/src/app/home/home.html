@@ -1,0 +1,121 @@
+<div class="home-page-bg">
+  <div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mt-2 mb-4 border-bottom border-secondary pb-3 position-relative">
+      <h2 class="fw-bold mb-0 home-header-glow" [ngClass]="games.length > 0 || isLoading ? 'text-info' : 'text-white'">
+        @if (games.length > 0 || isLoading) {
+        <i class="bi bi-search me-2 drop-shadow"></i>Risultati Ricerca
+        } @else {
+        <i class="bi bi-fire text-warning me-2 drop-shadow"></i>Tendenza
+        }
+      </h2>
+
+      <div class="d-flex gap-2">
+        @if (games.length > 0) {
+        <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 d-flex align-items-center" (click)="clearSearch()">
+          <i class="bi bi-x-circle me-1"></i> Annulla Ricerca
+        </button>
+        }
+        <button class="btn filter-badge-btn rounded-pill btn-sm fw-bold px-4 d-flex align-items-center text-white" (click)="showFilters = !showFilters">
+          <i class="bi" [ngClass]="showFilters ? 'bi-chevron-up' : 'bi-sliders'" class="me-2 text-info"></i>
+          {{ showFilters ? 'Nascondi Filtri' : 'Filtri' }}
+        </button>
+      </div>
+    </div>
+
+    @if (showFilters) {
+    <div class="filter-panel-premium rounded-4 p-4 mb-4 shadow-lg animate-fade-in text-start">
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <label class="text-secondary fw-bold mb-2 small text-uppercase" style="letter-spacing: 1px;">Ordina per</label>
+          <select class="form-select bg-dark text-white border-secondary shadow-sm" [(ngModel)]="selectedSort">
+            @for (option of sortOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-md-8">
+          <label class="text-secondary fw-bold mb-2 small text-uppercase" style="letter-spacing: 1px;">Generi</label>
+          <div class="d-flex flex-wrap gap-2">
+            @for (genre of genresList; track genre.id) {
+            <button class="btn rounded-pill border-secondary btn-sm genre-badge-btn text-white"
+                    [ngClass]="selectedGenres.includes(genre.id) ? 'btn-info fw-bold text-dark' : ''"
+                    (click)="toggleGenre(genre.id)">
+              {{ genre.name }}
+            </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="text-end mt-4 pt-3 border-top border-secondary">
+        <button class="btn btn-warning rounded-pill px-5 fw-bold text-dark shadow-sm" (click)="onSearch()">
+          <i class="bi bi-funnel-fill me-2"></i> Applica Filtri
+        </button>
+      </div>
+    </div>
+    }
+
+    @if (games && games.length > 0) {
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-4 pb-4 custom-grid animate-fade-in">
+      @for (game of games; track game.id) {
+      <div class="col">
+        <div class="game-card position-relative game-card-hover" (click)="goToDetail(game.id)" style="cursor: pointer;">
+
+          @if (isNewGame(game.first_release_date)) {
+          <span class="badge position-absolute top-0 end-0 m-2 rounded custom-medal-badge" style="z-index: 10; font-size: 0.70rem;">
+            NEW
+          </span>
+          }
+
+          <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/{{ game.cover?.image_id }}.jpg"
+               class="img-fluid rounded-4 shadow-lg w-100"
+               alt="{{ game.name }}"
+               title="{{ game.name }}">
+          <div class="mt-2 text-center text-truncate small text-white fw-bold d-block position-relative" style="letter-spacing: 0.5px; z-index: 1;">{{ game.name }}</div>
+        </div>
+      </div>
+      }
+    </div>
+    }
+
+    @if (games.length === 0 && trendingGames.length > 0) {
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 row-cols-xl-6 g-4 pb-4 custom-grid">
+      @for (game of trendingGames; track game.id; let i = $index) {
+      <div class="col">
+        <div class="game-card position-relative game-card-hover" (click)="goToDetail(game.id)" style="cursor: pointer;">
+
+          @if (isNewGame(game.first_release_date)) {
+          <span class="badge position-absolute top-0 end-0 m-2 rounded custom-medal-badge" style="z-index: 10; font-size: 0.70rem;">
+            NEW
+          </span>
+          }
+
+          <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/{{ game.cover?.image_id }}.jpg"
+               class="img-fluid rounded-4 shadow-lg w-100"
+               alt="{{ game.name }}"
+               title="{{ game.name }}">
+        </div>
+      </div>
+      }
+    </div>
+    }
+
+    @if (isLoading) {
+    <div class="col-12 text-center text-secondary my-5 py-3 rounded-4 shadow-lg" style="background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02) 10px, transparent 10px, transparent 20px);">
+      <div class="spinner-border text-info mb-3 drop-shadow" role="status"></div>
+      <p class="fw-bold">Scansione del database di IGDB in corso...</p>
+    </div>
+    }
+
+    @if (!isLoading && !hasMoreGames && games.length === 0) {
+    <div class="text-center text-secondary mt-5 mb-5 p-5 rounded-4 shadow-lg" style="background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02), rgba(255,255,255,0.02) 10px, transparent 10px, transparent 20px);">
+      <i class="bi bi-controller fs-1 drop-shadow" style="text-shadow: 0 0 15px rgba(0,0,0,0.5);"></i>
+      <p class="mt-2 fs-5">Hai raggiunto il confine della libreria conosciuta.</p>
+    </div>
+    }
+
+  </div>
+</div>

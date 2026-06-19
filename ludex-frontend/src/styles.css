@@ -1,0 +1,23 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';/* You can add global styles to this file, and also import other style files */
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+
+.search-bar {
+  border-radius: 20px !important;
+  background-color: #1a1a1a !important;
+  border: 1px solid #444 !important;
+  padding-left: 20px;
+}
+.search-bar::placeholder {
+  color: #888;
+}
+.search-bar:focus {
+  background-color: #222 !important;
+  border-color: #00ffcc !important;
+  color: white;
+  box-shadow: 0 0 0 0.25rem rgba(0, 255, 204, 0.25) !important;
+}

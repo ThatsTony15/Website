@@ -1,0 +1,293 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm py-3 position-relative">
+  <div class="container-fluid px-4">
+
+    <a class="navbar-brand fw-bold" routerLink="/" style="color: #00ffcc; letter-spacing: 1px; cursor: pointer;">
+      🎮 GameShelf
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="/" style="cursor: pointer;">Home</a>
+        </li>
+      </ul>
+
+      <div class="d-flex ms-auto mt-3 mt-lg-0 position-relative align-items-center">
+
+        @if (!currentUser) {
+        <button (click)="openAuthModal()" class="btn btn-outline-light px-4 rounded-pill fw-bold">Accedi</button>
+        } @else {
+
+        <!-- RICERCA UTENTI -->
+        <div class="position-relative me-3 d-none d-md-block" style="width: 200px;">
+          <input type="search"
+                 class="form-control bg-dark text-white border-secondary rounded-pill pe-4 custom-user-search"
+                 placeholder="Cerca gamer..."
+                 [(ngModel)]="userSearchQuery"
+                 (input)="searchUsers()"
+                 autocomplete="off">
+          <i class="bi bi-search position-absolute text-secondary" style="top: 50%; right: 12px; transform: translateY(-50%); pointer-events: none;"></i>
+
+          @if (userSearchResults.length > 0 && userSearchQuery.length > 0) {
+          <div class="dropdown-menu show shadow-lg mt-2 bg-dark border-secondary w-100 position-absolute" style="z-index: 1060;">
+            @for (u of userSearchResults; track u.id) {
+            <a class="dropdown-item text-white border-bottom border-secondary d-flex align-items-center py-2 custom-dropdown-item"
+               [routerLink]="['/user', u.id]"
+               (click)="clearUserSearch()">
+              <div class="bg-primary rounded-circle d-flex justify-content-center align-items-center me-2 text-white fw-bold" style="width: 25px; height: 25px; font-size: 0.8rem;">
+                {{ u.username.charAt(0).toUpperCase() }}
+              </div>
+              {{ u.username }}
+            </a>
+            }
+          </div>
+          } @else if (userSearchQuery.length >= 2 && userSearchResults.length === 0) {
+          <div class="dropdown-menu show shadow-lg mt-2 bg-dark border-secondary w-100 position-absolute text-center p-2 text-secondary small">
+            Nessun gamer trovato.
+          </div>
+          }
+        </div>
+
+        <!-- 🔔 CAMPANELLA NOTIFICHE (AGGIORNATA CON I FOLLOW) -->
+        <div class="dropdown me-3">
+          <button (click)="toggleNotifications()" class="btn btn-dark border-secondary rounded-circle position-relative d-flex justify-content-center align-items-center custom-user-btn" style="width: 40px; height: 40px;">
+            <i class="bi bi-bell-fill text-warning fs-5"></i>
+            @if (notifications.length > 0) {
+            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-dark rounded-circle" style="margin-top: 5px; margin-left: -5px;"></span>
+            }
+          </button>
+
+          @if (showNotifications) {
+          <div class="dropdown-menu dropdown-menu-end shadow-lg show mt-2 bg-dark border-secondary" style="position: absolute; right: 0; min-width: 320px; max-height: 400px; overflow-y: auto; z-index: 1060;">
+            <h6 class="dropdown-header text-info fw-bold border-bottom border-secondary pb-2 mb-0">
+              <i class="bi bi-activity me-1"></i> Attività Recenti degli amici
+            </h6>
+
+            @if (notifications.length === 0) {
+            <div class="p-4 text-secondary small text-center">
+              <i class="bi bi-moon-stars fs-3 d-block mb-2"></i>
+              Tutto tace... Segui più persone per vedere le loro attività!
+            </div>
+            } @else {
+            <div class="list-group list-group-flush custom-scrollbar">
+
+              @for (notif of notifications; track notif.id) {
+
+              @if (notif.action_type === 'FOLLOW') {
+              <!-- NOTIFICA DI FOLLOW -->
+              <a [routerLink]="['/user', notif.user_id]" class="list-group-item list-group-item-action bg-dark text-white border-bottom border-secondary p-3 text-decoration-none" (click)="showNotifications = false">
+                <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                  <small class="fw-bold text-info"><i class="bi bi-person-fill me-1"></i>{{ notif.username }}</small>
+                  <small class="text-secondary" style="font-size: 0.7rem;">{{ notif.created_at | date:'dd MMM HH:mm' }}</small>
+                </div>
+                <p class="mb-0 small">
+                  Ha iniziato a <strong style="color: #00ffcc;">seguirti</strong>! 🎉
+                </p>
+              </a>
+              } @else {
+              <!-- NOTIFICA DI GIOCO -->
+              <a [routerLink]="['/game', notif.game_id]" class="list-group-item list-group-item-action bg-dark text-white border-bottom border-secondary p-3 text-decoration-none" (click)="showNotifications = false">
+                <div class="d-flex w-100 justify-content-between align-items-center mb-1">
+                  <small class="fw-bold text-info"><i class="bi bi-person-fill me-1"></i>{{ notif.username }}</small>
+                  <small class="text-secondary" style="font-size: 0.7rem;">{{ notif.created_at | date:'dd MMM HH:mm' }}</small>
+                </div>
+                <p class="mb-0 small">
+                  Ha aggiunto <strong>{{ notif.game_name }}</strong> a
+                  <span class="badge"
+                        [ngClass]="notif.action_type === 'COMPLETATO' ? 'bg-success' : (notif.action_type === 'IN_CORSO' ? 'bg-info text-dark' : (notif.action_type === 'PREFERITO' ? 'bg-danger' : 'bg-secondary'))">
+                        {{ notif.action_type }}
+                      </span>
+                </p>
+              </a>
+              }
+
+              }
+
+            </div>
+            }
+          </div>
+          }
+        </div>
+
+        <div class="dropdown">
+          <button (click)="toggleUserDropdown(); showNotifications = false;" class="btn btn-dark border-secondary rounded-pill d-flex align-items-center px-2 py-1 custom-user-btn">
+            <div class="bg-info rounded-circle d-flex justify-content-center align-items-center me-2 text-dark fw-bold fs-5" style="width: 35px; height: 35px;">
+              {{ currentUser.username.charAt(0).toUpperCase() }}
+            </div>
+            <span class="text-white fw-bold pe-2 d-none d-sm-inline">{{ currentUser.username }}</span>
+            <i class="bi bi-chevron-down small text-secondary pe-2"></i>
+          </button>
+
+          @if (showUserDropdown) {
+          <div class="dropdown-menu dropdown-menu-end shadow-lg show mt-2 bg-dark border-secondary" style="position: absolute; right: 0; min-width: 220px; z-index: 1060;">
+
+            <div class="px-3 py-2 border-bottom border-secondary mb-2">
+              <small class="text-secondary d-block" style="font-size: 0.75rem;">Connesso come</small>
+              <span class="text-white fw-bold text-truncate d-block" style="max-width: 190px;">{{ currentUser.email }}</span>
+            </div>
+
+            <a class="dropdown-item text-white custom-dropdown-item py-2" [routerLink]="['/user', currentUser.id]" (click)="showUserDropdown = false">
+              <i class="bi bi-person-circle me-2 text-info fs-5 align-middle"></i> Il mio Profilo
+            </a>
+
+            <a class="dropdown-item text-white custom-dropdown-item py-2" routerLink="/profile" (click)="showUserDropdown = false">
+              <i class="bi bi-collection-play me-2 text-warning fs-5 align-middle"></i> La mia Libreria
+            </a>
+
+            @if (currentUser.role === 'ADMIN') {
+            <a class="dropdown-item text-white custom-dropdown-item py-2" style="cursor: pointer;" [routerLink]="['/admin']" (click)="showUserDropdown = false">
+              <i class="bi bi-shield-lock me-2 text-danger fs-5 align-middle"></i> Pannello Admin
+            </a>
+            }
+
+            <div class="dropdown-divider border-secondary my-1"></div>
+
+            <a class="dropdown-item text-danger custom-dropdown-item py-2 fw-bold" href="javascript:void(0)" (click)="logout()">
+              <i class="bi bi-box-arrow-right me-2 fs-5 align-middle"></i> Esci
+            </a>
+          </div>
+          }
+        </div>
+        }
+      </div>
+    </div>
+
+    <form class="position-absolute top-50 start-50 translate-middle d-none d-lg-flex flex-column" style="width: 400px; z-index: 1050;">
+      <input
+        type="search"
+        class="form-control bg-dark text-white border-secondary search-input-custom"
+        placeholder="Cerca un gioco..."
+        name="globalSearch"
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearchInput($event)"
+        (focus)="onSearchInput(searchQuery)"
+        autocomplete="off">
+
+      @if (showDropdown) {
+      <div class="search-dropdown-menu shadow-lg rounded-bottom border border-secondary border-top-0 bg-dark w-100">
+
+        @if (isLoading) {
+        <div class="p-3 text-center text-secondary small">
+          <div class="spinner-border spinner-border-sm text-info me-2" role="status"></div>
+          Ricerca in corso...
+        </div>
+        } @else if (searchResults.length > 0) {
+        <div class="list-group list-group-flush custom-scrollbar" style="max-height: 350px; overflow-y: auto;">
+          @for (game of searchResults; track game.id) {
+
+          <a href="javascript:void(0)"
+             (click)="goToGame(game.id)"
+             class="list-group-item list-group-item-action bg-dark text-white border-bottom border-secondary d-flex align-items-center dropdown-game-item p-2 text-decoration-none">
+
+            @if (game.cover) {
+            <img [src]="'https://images.igdb.com/igdb/image/upload/t_cover_small/' + game.cover.image_id + '.jpg'"
+                 alt="cover" class="rounded-2 me-3 shadow-sm" style="width: 35px; height: 45px; object-fit: cover;">
+            } @else {
+            <div class="rounded-2 me-3 bg-secondary d-flex align-items-center justify-content-center shadow-sm" style="width: 35px; height: 45px;">
+              <i class="bi bi-controller text-dark"></i>
+            </div>
+            }
+
+            <div class="flex-grow-1 overflow-hidden">
+              <div class="fw-bold text-truncate" style="font-size: 0.9rem;">{{ game.name }}</div>
+              <small class="text-info" style="font-size: 0.75rem;">
+                {{ game.rating ? (game.rating | number:'1.0-0') + '%' : 'N/A' }}
+              </small>
+            </div>
+          </a>
+
+          }
+        </div>
+        } @else if (searchQuery.length >= 2) {
+        <div class="p-3 text-center text-secondary small">
+          Nessun risultato per "{{ searchQuery }}"
+        </div>
+        }
+
+      </div>
+      }
+    </form>
+
+  </div>
+</nav>
+
+@if (showAuthModal) {
+<div class="modal-backdrop-custom" (click)="closeAuthModal()">
+  <div class="auth-modal bg-dark text-white rounded-4 shadow-lg p-4" (click)="$event.stopPropagation()">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="mb-0 fw-bold" style="color: #00ffcc;">
+        {{ isLoginMode ? 'Bentornato! 🎮' : 'Unisciti a noi! 🚀' }}
+      </h4>
+      <button type="button" class="btn-close btn-close-white" (click)="closeAuthModal()"></button>
+    </div>
+
+    <form (ngSubmit)="submitAuth()">
+
+      <div class="mb-3">
+        <label class="form-label text-secondary small">Username</label>
+        <input type="text" class="form-control bg-dark text-white border-secondary auth-input"
+               name="username" [(ngModel)]="authData.username" required autocomplete="off">
+      </div>
+
+      @if (!isLoginMode) {
+      <div class="mb-3">
+        <label class="form-label text-secondary small">Email</label>
+        <input type="email" class="form-control bg-dark text-white border-secondary auth-input"
+               name="email" [(ngModel)]="authData.email" required autocomplete="off">
+      </div>
+      }
+
+      <div [ngClass]="isLoginMode ? 'mb-4' : 'mb-3'">
+        <label class="form-label text-secondary small">Password</label>
+        <input type="password" class="form-control bg-dark text-white border-secondary auth-input"
+               name="password" [(ngModel)]="authData.password" required>
+      </div>
+
+      @if (!isLoginMode) {
+      <div class="mb-4">
+        <label class="form-label text-secondary small">Conferma Password</label>
+        <input type="password" class="form-control bg-dark text-white border-secondary auth-input"
+               name="confirmPassword" [(ngModel)]="authData.confirmPassword" required>
+
+        @if (passwordMismatch) {
+        <div class="text-danger small mt-2 fw-bold">
+          <i class="bi bi-exclamation-triangle-fill me-1"></i> Le password non coincidono!
+        </div>
+        }
+      </div>
+      }
+
+      <button type="submit" class="btn w-100 fw-bold mb-3 shadow-sm py-2"
+              [ngClass]="isLoginMode ? 'btn-info text-dark custom-btn-hover' : 'btn-primary text-white custom-btn-hover'">
+        {{ isLoginMode ? 'Accedi' : 'Registrati' }}
+      </button>
+    </form>
+
+    <div class="text-center mt-3 border-top border-secondary pt-3">
+      <span class="text-secondary small">
+        {{ isLoginMode ? 'Non hai un account?' : 'Hai già un account?' }}
+      </span>
+      <a href="javascript:void(0)" (click)="toggleAuthMode()" class="text-info text-decoration-none fw-bold small ms-1">
+        {{ isLoginMode ? 'Registrati ora' : 'Accedi' }}
+      </a>
+    </div>
+
+  </div>
+</div>
+}
+
+@if (showToast) {
+<div class="custom-toast shadow-lg rounded-pill px-4 py-3 bg-dark text-white border d-flex align-items-center"
+     [ngClass]="isToastError ? 'border-danger' : 'border-info'">
+
+  <i class="bi fs-5 me-2"
+     [ngClass]="isToastError ? 'bi-exclamation-triangle-fill text-danger' : 'bi-check-circle-fill text-info'"></i>
+
+  <span class="fw-bold">{{ toastMessage }}</span>
+</div>
+}

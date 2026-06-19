@@ -1,0 +1,71 @@
+<div class="container mt-5 text-white">
+  <h2 class="text-danger fw-bold mb-4"><i class="bi bi-shield-lock-fill me-2"></i>Pannello Superadmin</h2>
+
+  <div class="row mb-5">
+    <div class="col-md-4">
+      <div class="card bg-dark border-secondary shadow">
+        <div class="card-body text-center">
+          <h1 class="text-info display-4 fw-bold">{{stats.totalUsers || 0}}</h1>
+          <p class="text-secondary mb-0">Utenti Registrati</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-dark border-secondary shadow">
+        <div class="card-body text-center">
+          <h1 class="text-warning display-4 fw-bold">{{stats.totalGames || 0}}</h1>
+          <p class="text-secondary mb-0">Giochi Salvati</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-dark border-secondary shadow">
+        <div class="card-body text-center">
+          <h1 class="text-success display-4 fw-bold">{{stats.totalActivities || 0}}</h1>
+          <p class="text-secondary mb-0">Azioni nel Feed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="mb-3 text-info">Gestione Iscritti</h4>
+  <div class="table-responsive shadow-lg rounded">
+    <table class="table table-dark table-hover border-secondary align-middle mb-0">
+      <thead class="table-active">
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Ruolo</th>
+        <th>Stato</th>
+        <th class="text-end">Azioni</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let u of users">
+        <td class="text-secondary">#{{u.id}}</td>
+        <td class="fw-bold">{{u.username}}</td>
+        <td>{{u.email}}</td>
+        <td>
+          <span class="badge" [ngClass]="u.role === 'ADMIN' ? 'bg-danger' : 'bg-secondary'">{{u.role}}</span>
+        </td>
+        <td>
+          <span *ngIf="u.is_limited" class="badge bg-warning text-dark"><i class="bi bi-mic-mute-fill"></i> Limitato</span>
+          <span *ngIf="!u.is_limited" class="badge bg-success"><i class="bi bi-check-circle"></i> Attivo</span>
+        </td>
+        <td class="text-end">
+          <div *ngIf="u.role !== 'ADMIN'" class="btn-group">
+            <button (click)="toggleLimit(u.id)" class="btn btn-sm" [ngClass]="u.is_limited ? 'btn-success' : 'btn-warning'">
+              <i class="bi" [ngClass]="u.is_limited ? 'bi-unlock-fill' : 'bi-lock-fill'"></i>
+              {{ u.is_limited ? 'Sblocca' : 'Limita' }}
+            </button>
+            <button (click)="deleteUser(u.id, u.username)" class="btn btn-sm btn-outline-danger">
+              <i class="bi bi-trash-fill"></i>
+            </button>
+          </div>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

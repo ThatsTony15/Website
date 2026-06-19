@@ -1,0 +1,125 @@
+
+.search-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 2000;
+  overflow: hidden;
+}
+
+
+.dropdown-game-item {
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+  cursor: pointer;
+}
+
+
+.dropdown-game-item:hover {
+  background-color: #2a2a2a !important;
+  padding-left: 15px !important;
+  border-left: 3px solid #0dcaf0;
+}
+
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #444;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #0dcaf0;
+}
+
+
+.search-input-custom:focus {
+  box-shadow: 0 0 0 0.25rem rgba(13, 202, 240, 0.25);
+  border-color: #0dcaf0;
+  outline: none;
+}
+
+.modal-backdrop-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.auth-modal {
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #444;
+  animation: slideUp 0.3s ease;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+.auth-input:focus {
+  box-shadow: 0 0 0 0.25rem rgba(13, 202, 240, 0.25);
+  border-color: #0dcaf0;
+  outline: none;
+}
+
+.custom-btn-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.custom-btn-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3) !important;
+}
+
+
+.custom-user-btn {
+  transition: all 0.2s ease;
+}
+.custom-user-btn:hover {
+  background-color: #2b2b2b !important;
+  border-color: #0dcaf0 !important;
+}
+
+.custom-dropdown-item {
+  transition: all 0.2s ease;
+}
+.custom-dropdown-item:hover {
+  background-color: #343a40 !important;
+  color: #0dcaf0 !important;
+  transform: translateX(5px);
+}
+
+.custom-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  animation: toastFadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+
+@keyframes toastFadeIn {
+  from { top: -50px; opacity: 0; }
+  to { top: 25px; opacity: 1; }
+}

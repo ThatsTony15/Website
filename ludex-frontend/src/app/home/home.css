@@ -1,0 +1,159 @@
+.game-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+}
+
+
+.game-card:hover img {
+  transform: scale(1.03);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5) !important;
+  cursor: pointer;
+}
+
+
+.custom-badge {
+  background-color: rgba(60, 60, 60, 0.85);
+  border: 1px solid #777;
+  font-weight: 500;
+  padding: 0.4em 0.8em;
+}
+
+
+
+
+@media (min-width: 1600px) {
+  .custom-grid > .col {
+    flex: 0 0 auto;
+    width: 12.5%;
+  }
+}
+
+.home-page-bg {
+  min-height: 100vh;
+  background-color: #121212;
+  background-image:
+    linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px; /* Crea la griglia sullo sfondo */
+}
+
+.home-header-glow {
+  text-shadow: 0 0 10px rgba(0, 255, 204, 0.5), 0 0 5px rgba(0, 255, 204, 0.3);
+  letter-spacing: 1px;
+  transition: text-shadow 0.3s ease;
+}
+
+.home-header-glow:hover {
+  text-shadow: 0 0 15px rgba(0, 255, 204, 0.8), 0 0 8px rgba(0, 255, 204, 0.5);
+}
+
+
+.filter-badge-btn {
+  background: linear-gradient(180deg, #2a2e33 0%, #1a1d20 100%);
+  border: 1px solid #343a40;
+  border-radius: 12px;
+  min-width: 100px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-badge-btn:hover {
+  transform: translateY(-3px);
+  border-color: #00ffcc;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+}
+
+
+.filter-panel-premium {
+  background: linear-gradient(145deg, #1f2327 0%, #16191c 100%);
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+
+.genre-badge-btn {
+  background: linear-gradient(180deg, #2a2e33 0%, #1a1d20 100%);
+  border: 1px solid #343a40;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.genre-badge-btn:hover {
+  transform: translateY(-3px);
+  border-color: #00ffcc;
+}
+
+.genre-badge-btn.btn-info {
+  background: linear-gradient(180deg, #00b386 0%, #007bb5 100%);
+  border-color: transparent;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+}
+
+
+.game-card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7) !important;
+}
+
+
+.game-card-hover img {
+  border: 1px solid rgba(0, 255, 204, 0.05);
+  transition: border-color 0.3s ease;
+}
+
+.game-card-hover:hover img {
+  border-color: rgba(0, 255, 204, 0.4);
+}
+
+
+.custom-medal-badge {
+  background: linear-gradient(135deg, #007bb5 0%, #00ffcc 100%);
+  color: #1a1d20;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  padding: 5px 10px;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+
+.custom-medal-badge::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.1) 0px,
+    rgba(255,255,255,0.1) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+
+.drop-shadow {
+  filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.5));
+}
+
+
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 204, 0.3);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 204, 0.6);
+}

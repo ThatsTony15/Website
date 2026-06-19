@@ -1,0 +1,107 @@
+.profile-page-bg {
+  min-height: 100vh;
+  background-color: #121212;
+  background-image:
+    linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px; /* Crea la griglia sullo sfondo */
+}
+
+.premium-banner {
+  height: 160px;
+  background: linear-gradient(135deg, #007bb5 0%, #00ffcc 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-banner::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(0,0,0,0.1) 0px,
+    rgba(0,0,0,0.1) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+.avatar-glow {
+  width: 110px;
+  height: 110px;
+  font-size: 3.5rem;
+  border: 6px solid #1a1d20 !important;
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar-glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 255, 204, 0.8), inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.stat-badge {
+  background: linear-gradient(180deg, #2a2e33 0%, #1a1d20 100%);
+  border: 1px solid #343a40;
+  border-radius: 12px;
+  padding: 10px 20px;
+  min-width: 120px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-badge:hover {
+  transform: translateY(-5px);
+  border-color: #00ffcc;
+}
+
+.game-card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 204, 0.3);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 204, 0.6);
+}
+
+.review-card-premium {
+  background: linear-gradient(145deg, #1f2327 0%, #16191c 100%);
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.review-card-premium:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 255, 204, 0.5);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.review-card-premium::before {
+  content: "❝";
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 5rem;
+  color: rgba(255, 255, 255, 0.03);
+  z-index: 0;
+  pointer-events: none;
+}
